@@ -1,0 +1,5 @@
+# 已配置全局 experience_core 的 Codex 项目自动继承权限，无需复制。
+# 以下样例仅用于显式选择受限试点的项目，会覆盖同名的全局入口。
+[mcp_servers.experience_core]
+command = "python"
+args = ["-X", "utf8", "<REPO_ROOT>/project_mcp.py"]

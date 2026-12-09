@@ -1,0 +1,1449 @@
+{
+  "fixture_version": "delivery2-gold-v1",
+  "fixture_commit": "5221ee7",
+  "fixture_sha256": "00e80a7177f87346758fa3344b29a6f023bc36d06b3b6a62e8e1cc6b5365200d",
+  "kind": "fixed_synthetic_cli_evaluation",
+  "semantic_model_validation": "not_performed",
+  "targets": {
+    "answer_recall_at_5": 1.0,
+    "duplicate_recall_at_5": 1.0,
+    "forbidden_matches": 0,
+    "unsupported_answers": 0
+  },
+  "limits": {
+    "result_limit": 5,
+    "candidate_limit": 100,
+    "json_budget_bytes": 8192,
+    "context_budget_bytes": 8192
+  },
+  "baseline_answer_method": "原 search-index：原 query/partition，标题、摘要和标签字面查询，不提供正文／时间解释",
+  "baseline_duplicate_method": "原提交消费者 find_duplicate_candidates：gold 文本作为 summary，前40字符匹配同区标题／摘要；不写探针资产",
+  "qa": {
+    "summary": {
+      "baseline": {
+        "cases": 14,
+        "expected_targets": 13,
+        "targets_found_at_5": 5,
+        "recall_at_5": 0.38461538461538464,
+        "forbidden_matches": 3,
+        "unsupported_answers": 0,
+        "passed_cases": 4,
+        "no_answer_cases": 2,
+        "max_json_bytes": 1640,
+        "max_context_bytes": null,
+        "quotes_checked": 0,
+        "citations_checked": 0
+      },
+      "enhanced": {
+        "cases": 14,
+        "expected_targets": 13,
+        "targets_found_at_5": 13,
+        "recall_at_5": 1.0,
+        "forbidden_matches": 0,
+        "unsupported_answers": 0,
+        "passed_cases": 14,
+        "no_answer_cases": 2,
+        "max_json_bytes": 2613,
+        "max_context_bytes": 1665,
+        "quotes_checked": 13,
+        "citations_checked": 13
+      }
+    },
+    "cases": [
+      {
+        "id": "q-asset-id",
+        "input": "k-pending",
+        "baseline": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-pending"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-pending"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1575,
+          "context_actual_bytes": 846,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-literal",
+        "input": "待审修订",
+        "baseline": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-pending"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 634,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-pending"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1564,
+          "context_actual_bytes": 849,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "literal",
+          "effective_mode": "literal",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-synonym-review",
+        "input": "待批准的修改会顶掉正式内容吗",
+        "baseline": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-pending"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-pending"
+          ],
+          "expected_ranks": {
+            "k-pending": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-pending"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1608,
+          "context_actual_bytes": 879,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-negation",
+        "input": "只调整提醒会改变任务开始时间吗",
+        "baseline": {
+          "expected": [
+            "k-reminder"
+          ],
+          "expected_ranks": {
+            "k-reminder": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-reminder"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-reminder"
+          ],
+          "expected_ranks": {
+            "k-reminder": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-reminder"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1653,
+          "context_actual_bytes": 923,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-verification",
+        "input": "自行测试通过算第三方验收吗",
+        "baseline": {
+          "expected": [
+            "k-selftest"
+          ],
+          "expected_ranks": {
+            "k-selftest": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-selftest"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-selftest"
+          ],
+          "expected_ranks": {
+            "k-selftest": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-selftest"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1656,
+          "context_actual_bytes": 926,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-model",
+        "input": "RTX-4060 8GB",
+        "baseline": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-device"
+          ],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-device"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1591,
+          "context_actual_bytes": 863,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-number",
+        "input": "8192 字节",
+        "baseline": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-device"
+          ],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-device"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1590,
+          "context_actual_bytes": 862,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-punctuation",
+        "input": "quota_50%",
+        "baseline": {
+          "expected": [
+            "k-literal"
+          ],
+          "expected_ranks": {
+            "k-literal": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-literal"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-literal"
+          ],
+          "expected_ranks": {
+            "k-literal": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-literal"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1586,
+          "context_actual_bytes": 871,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "literal",
+          "effective_mode": "literal",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-last-night",
+        "input": "昨晚接口A故障",
+        "baseline": {
+          "expected": [
+            "k-time"
+          ],
+          "expected_ranks": {
+            "k-time": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-time"
+          ],
+          "forbidden": [
+            "k-time-old",
+            "k-time-unknown"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-time"
+          ],
+          "expected_ranks": {
+            "k-time": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-time"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-time-old",
+            "k-time-unknown"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1749,
+          "context_actual_bytes": 888,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-mentioned",
+        "input": "接口A",
+        "baseline": {
+          "expected": [
+            "k-time",
+            "k-time-old"
+          ],
+          "expected_ranks": {
+            "k-time": 2,
+            "k-time-old": 1
+          },
+          "max_rank": 5,
+          "returned": [
+            "k-time-old",
+            "k-time",
+            "k-time-unknown"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-time-unknown"
+          ],
+          "forbidden_hits": [
+            "k-time-unknown"
+          ],
+          "unexpected": [
+            "k-time-unknown"
+          ],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 1640,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-time",
+            "k-time-old"
+          ],
+          "expected_ranks": {
+            "k-time": 2,
+            "k-time-old": 1
+          },
+          "max_rank": 5,
+          "returned": [
+            "k-time-old",
+            "k-time"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-time-unknown"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 2613,
+          "context_actual_bytes": 1665,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 2,
+          "citations_checked": 2,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-imported",
+        "input": "接口A",
+        "baseline": {
+          "expected": [
+            "k-time-unknown"
+          ],
+          "expected_ranks": {
+            "k-time-unknown": 3
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-time-old",
+            "k-time",
+            "k-time-unknown"
+          ],
+          "missing_or_outside_rank": [
+            "k-time-unknown"
+          ],
+          "forbidden": [
+            "k-time",
+            "k-time-old"
+          ],
+          "forbidden_hits": [
+            "k-time-old",
+            "k-time"
+          ],
+          "unexpected": [
+            "k-time-old",
+            "k-time"
+          ],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false,
+          "json_actual_bytes": 1640,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-time-unknown"
+          ],
+          "expected_ranks": {
+            "k-time-unknown": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-time-unknown"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-time",
+            "k-time-old"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1735,
+          "context_actual_bytes": 868,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-time-unresolved",
+        "input": "昨晚接口A故障",
+        "baseline": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 779,
+          "context_actual_bytes": 121,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 0,
+          "citations_checked": 0,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "unknown",
+          "unknown_reason": "unresolved_time",
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-no-answer",
+        "input": "HDMI-9 是否支持",
+        "baseline": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 141,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 772,
+          "context_actual_bytes": 121,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 0,
+          "citations_checked": 0,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "unknown",
+          "unknown_reason": "no_match",
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "q-partition",
+        "input": "提醒",
+        "baseline": {
+          "expected": [
+            "k-reminder"
+          ],
+          "expected_ranks": {
+            "k-reminder": 1
+          },
+          "max_rank": 5,
+          "returned": [
+            "k-reminder"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-personal"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 627,
+          "context_actual_bytes": null,
+          "context_status": "not_loaded"
+        },
+        "enhanced": {
+          "expected": [
+            "k-reminder"
+          ],
+          "expected_ranks": {
+            "k-reminder": 1
+          },
+          "max_rank": 5,
+          "returned": [
+            "k-reminder"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-personal"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1619,
+          "context_actual_bytes": 889,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "duplicates": {
+    "summary": {
+      "baseline": {
+        "cases": 6,
+        "expected_targets": 5,
+        "targets_found_at_5": 0,
+        "recall_at_5": 0.0,
+        "forbidden_matches": 0,
+        "unsupported_answers": 0,
+        "passed_cases": 1,
+        "no_answer_cases": 1,
+        "max_json_bytes": null,
+        "max_context_bytes": null,
+        "quotes_checked": 0,
+        "citations_checked": 0
+      },
+      "enhanced": {
+        "cases": 6,
+        "expected_targets": 5,
+        "targets_found_at_5": 5,
+        "recall_at_5": 1.0,
+        "forbidden_matches": 0,
+        "unsupported_answers": 0,
+        "passed_cases": 6,
+        "no_answer_cases": 1,
+        "max_json_bytes": 2001,
+        "max_context_bytes": 1267,
+        "quotes_checked": 5,
+        "citations_checked": 5
+      }
+    },
+    "cases": [
+      {
+        "id": "d-paraphrase",
+        "input": "断网时仍可阅读已经保存的知识；新处理等待通道恢复。",
+        "baseline": {
+          "expected": [
+            "d-offline"
+          ],
+          "expected_ranks": {
+            "d-offline": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "d-offline"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false
+        },
+        "enhanced": {
+          "expected": [
+            "d-offline"
+          ],
+          "expected_ranks": {
+            "d-offline": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "d-offline"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1911,
+          "context_actual_bytes": 1176,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "d-exact",
+        "input": "备份间隔为 45 分钟，不删除历史记录。",
+        "baseline": {
+          "expected": [
+            "k-backup"
+          ],
+          "expected_ranks": {
+            "k-backup": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-backup"
+          ],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false
+        },
+        "enhanced": {
+          "expected": [
+            "k-backup"
+          ],
+          "expected_ranks": {
+            "k-backup": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-backup"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1888,
+          "context_actual_bytes": 1154,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "d-negation",
+        "input": "在 Windows 11 不允许上传资料。",
+        "baseline": {
+          "expected": [
+            "d-no-upload"
+          ],
+          "expected_ranks": {
+            "d-no-upload": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "d-no-upload"
+          ],
+          "forbidden": [
+            "d-upload",
+            "d-android"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false
+        },
+        "enhanced": {
+          "expected": [
+            "d-no-upload"
+          ],
+          "expected_ranks": {
+            "d-no-upload": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "d-no-upload"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "d-upload",
+            "d-android"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1848,
+          "context_actual_bytes": 1111,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "d-scope",
+        "input": "在 Android 14 允许上传资料。",
+        "baseline": {
+          "expected": [
+            "d-android"
+          ],
+          "expected_ranks": {
+            "d-android": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "d-android"
+          ],
+          "forbidden": [
+            "d-upload",
+            "d-no-upload"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false
+        },
+        "enhanced": {
+          "expected": [
+            "d-android"
+          ],
+          "expected_ranks": {
+            "d-android": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "d-android"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "d-upload",
+            "d-no-upload"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 1829,
+          "context_actual_bytes": 1094,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "d-parameter",
+        "input": "显卡型号 RTX-4060，显存 8GB，响应上限 8192 字节。",
+        "baseline": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": null
+          },
+          "max_rank": 1,
+          "returned": [],
+          "missing_or_outside_rank": [
+            "k-device"
+          ],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": false
+        },
+        "enhanced": {
+          "expected": [
+            "k-device"
+          ],
+          "expected_ranks": {
+            "k-device": 1
+          },
+          "max_rank": 1,
+          "returned": [
+            "k-device"
+          ],
+          "missing_or_outside_rank": [],
+          "forbidden": [
+            "k-device-noise"
+          ],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": false,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 2001,
+          "context_actual_bytes": 1267,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 1,
+          "citations_checked": 1,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "matched",
+          "unknown_reason": null,
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      },
+      {
+        "id": "d-different-parameter",
+        "input": "显卡型号 RTX-4060，显存 16GB，响应上限 8192 字节。",
+        "baseline": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true
+        },
+        "enhanced": {
+          "expected": [],
+          "expected_ranks": {},
+          "max_rank": 5,
+          "returned": [],
+          "missing_or_outside_rank": [],
+          "forbidden": [],
+          "forbidden_hits": [],
+          "unexpected": [],
+          "expected_no_answer": true,
+          "unsupported_answer": false,
+          "passed": true,
+          "json_actual_bytes": 827,
+          "context_actual_bytes": 172,
+          "budget_bytes": 8192,
+          "oversized_item": false,
+          "quotes_checked": 0,
+          "citations_checked": 0,
+          "requested_mode": "local-expanded",
+          "effective_mode": "local-expanded",
+          "fallback_reason": null,
+          "status": "unknown",
+          "unknown_reason": "no_match",
+          "usage": {
+            "status": "not_called",
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "model_request_bytes": null,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "fallback_probes": [
+    {
+      "command": "recall",
+      "result": {
+        "expected": [
+          "k-pending"
+        ],
+        "expected_ranks": {
+          "k-pending": 1
+        },
+        "max_rank": 1,
+        "returned": [
+          "k-pending"
+        ],
+        "missing_or_outside_rank": [],
+        "forbidden": [],
+        "forbidden_hits": [],
+        "unexpected": [],
+        "expected_no_answer": false,
+        "unsupported_answer": false,
+        "passed": true,
+        "json_actual_bytes": 1586,
+        "context_actual_bytes": 849,
+        "budget_bytes": 8192,
+        "oversized_item": false,
+        "quotes_checked": 1,
+        "citations_checked": 1,
+        "requested_mode": "semantic",
+        "effective_mode": "literal",
+        "fallback_reason": "semantic_not_configured",
+        "status": "matched",
+        "unknown_reason": null,
+        "usage": {
+          "status": "not_called",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "model_request_bytes": null,
+        "errors": []
+      }
+    },
+    {
+      "command": "match-duplicates",
+      "result": {
+        "expected": [
+          "k-backup"
+        ],
+        "expected_ranks": {
+          "k-backup": 1
+        },
+        "max_rank": 1,
+        "returned": [
+          "k-backup"
+        ],
+        "missing_or_outside_rank": [],
+        "forbidden": [],
+        "forbidden_hits": [],
+        "unexpected": [],
+        "expected_no_answer": false,
+        "unsupported_answer": false,
+        "passed": true,
+        "json_actual_bytes": 1798,
+        "context_actual_bytes": 1056,
+        "budget_bytes": 8192,
+        "oversized_item": false,
+        "quotes_checked": 1,
+        "citations_checked": 1,
+        "requested_mode": "semantic",
+        "effective_mode": "literal",
+        "fallback_reason": "semantic_not_configured",
+        "status": "matched",
+        "unknown_reason": null,
+        "usage": {
+          "status": "not_called",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "model_request_bytes": null,
+        "errors": []
+      }
+    }
+  ],
+  "usage": {
+    "status": "not_called",
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "model_request_bytes": null,
+  "passed": true
+}

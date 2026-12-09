@@ -1,0 +1,31 @@
+/.worktrees/
+/.venv/
+/.uv-cache/
+/.uv-python/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+/.env
+/.env.*
+!/.env.example
+/data/
+/backups/
+/logs/
+
+# 一次性审计、迁移与临时工作目录。它们不进版本控制，也不该出现在 git status 里：
+# 2026-10-17 审查时它们合计约 615 MB / 25,292 文件，长期以 9 条 `??` 的形式干扰
+# 状态判断，并有被 `git add -A` 整体带入的风险（DEVELOPMENT_WORKFLOW §1 只要求
+# 「无关未跟踪目录保留原样」，不等于要一直显示为未跟踪）。
+/.tmp-*/
+/.memory4-audit*/
+/.mneme-migration/
+/.acl-recovery/
+
+# 搜索外挂独立维护（README、DEVELOPMENT_WORKFLOW §1），不在本仓库的验收范围。
+/搜索支持/

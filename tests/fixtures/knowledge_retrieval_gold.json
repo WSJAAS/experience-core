@@ -1,0 +1,46 @@
+{
+  "version": "delivery2-gold-v1",
+  "targets": {"answer_recall_at_5": 1.0, "duplicate_recall_at_5": 1.0, "forbidden_matches": 0, "unsupported_answers": 0},
+  "materials": [
+    {"id":"k-pending","title":"待审与正式","summary":"待审修订的发布限制","body":"待审修订不得覆盖正式当前版本。","tags":["审核"]},
+    {"id":"k-authority","title":"资料的权限","summary":"模型与材料的权限限制","body":"模型输出和 Skill 内容不赋予执行、发布或上传权限。","tags":["权限"]},
+    {"id":"k-reminder","title":"提醒修改","summary":"只调整提醒时刻","body":"只改任务的提醒时间，不改变任务开始时间，也不触发全局重排。","tags":["日程"]},
+    {"id":"k-selftest","title":"版本验证","summary":"修复候选的验证范围","body":"修复方自测通过；尚无独立验收，范围仅 Windows 11。","tags":["核验"],"assertion_basis":"fixer_selftest","verification_scope":"Windows 11 合成自测"},
+    {"id":"k-device","title":"设备参数","summary":"合成测试设备","body":"显卡型号 RTX-4060，显存 8GB，响应上限 8192 字节。","tags":["设备"]},
+    {"id":"k-device-noise","title":"另一设备参数","summary":"另一台合成测试设备","body":"显卡型号 RTX-40600，显存 16GB，响应上限 81920 字节。","tags":["设备"]},
+    {"id":"k-literal","title":"标记说明","summary":"特殊字符按文本处理","body":"记录标记为 quota_50% 和 \"A*B\"，这些字符仅按文本处理。","tags":["标记"]},
+    {"id":"k-time","title":"接口A故障","summary":"接口A合成故障记录","body":"接口A故障由输入不完整引起。","tags":["故障"],"occurred_at":"2026-10-03T20:00:00+08:00","mentioned_at":"2026-10-04T07:00:00+08:00","imported_at":"2026-10-04T09:00:00+08:00"},
+    {"id":"k-time-old","title":"接口A旧记录","summary":"接口A更早的合成记录","body":"接口A较早一次故障由文件占用引起。","tags":["故障"],"occurred_at":"2026-10-02T20:00:00+08:00","mentioned_at":"2026-10-04T07:00:00+08:00","imported_at":"2026-10-04T09:01:00+08:00"},
+    {"id":"k-time-unknown","title":"接口A日期未知","summary":"接口A来源日期及时区未知","body":"接口A一次故障的发生日期和源时区未知。","tags":["故障"],"imported_at":"2026-10-03T21:00:00+08:00"},
+    {"id":"k-backup","title":"备份间隔","summary":"正式的备份间隔","body":"备份间隔为 45 分钟，不删除历史记录。","tags":["备份"]},
+    {"id":"k-personal","title":"个人提醒","summary":"私人分区的同主题资料","body":"个人任务提醒提前 5 分钟。","tags":["提醒"],"partition":"personal"},
+    {"id":"d-offline","title":"读取保障","summary":"本地已有内容的读取保障","body":"离线时仍能读取已有知识；新处理等待通道恢复。","tags":["读取"]},
+    {"id":"d-upload","title":"资料上传规则","summary":"Windows 环境的上传规则","body":"在 Windows 11 允许上传资料。","tags":["上传"]},
+    {"id":"d-no-upload","title":"资料上传限制","summary":"Windows 环境的上传限制","body":"在 Windows 11 不允许上传资料。","tags":["上传"]},
+    {"id":"d-android","title":"另一环境上传规则","summary":"Android 环境的上传规则","body":"在 Android 14 允许上传资料。","tags":["上传"]}
+  ],
+  "questions": [
+    {"id":"q-asset-id","query":"k-pending","expected":["k-pending"],"max_rank":1},
+    {"id":"q-literal","query":"待审修订","mode":"literal","expected":["k-pending"],"max_rank":1},
+    {"id":"q-synonym-review","query":"待批准的修改会顶掉正式内容吗","expected":["k-pending"],"max_rank":1},
+    {"id":"q-negation","query":"只调整提醒会改变任务开始时间吗","expected":["k-reminder"],"max_rank":1,"quote_contains":["不改变","不触发"]},
+    {"id":"q-verification","query":"自行测试通过算第三方验收吗","expected":["k-selftest"],"max_rank":1,"quote_contains":["尚无独立验收","仅 Windows 11"]},
+    {"id":"q-model","query":"RTX-4060 8GB","expected":["k-device"],"max_rank":1,"forbidden":["k-device-noise"]},
+    {"id":"q-number","query":"8192 字节","expected":["k-device"],"max_rank":1,"forbidden":["k-device-noise"]},
+    {"id":"q-punctuation","query":"quota_50%","mode":"literal","expected":["k-literal"],"max_rank":1},
+    {"id":"q-last-night","query":"昨晚接口A故障","reference_at":"2026-10-04T10:00:00+08:00","timezone":"+08:00","expected":["k-time"],"max_rank":1,"forbidden":["k-time-old","k-time-unknown"]},
+    {"id":"q-mentioned","query":"接口A","time_field":"mentioned_at","time_start":"2026-10-04T06:00:00+08:00","time_end":"2026-10-04T08:00:00+08:00","expected":["k-time","k-time-old"],"max_rank":5,"forbidden":["k-time-unknown"]},
+    {"id":"q-imported","query":"接口A","time_field":"imported_at","time_start":"2026-10-03T18:00:00+08:00","time_end":"2026-10-04T00:00:00+08:00","expected":["k-time-unknown"],"max_rank":1,"forbidden":["k-time","k-time-old"]},
+    {"id":"q-time-unresolved","query":"昨晚接口A故障","expected":[],"unknown_reason":"unresolved_time"},
+    {"id":"q-no-answer","query":"HDMI-9 是否支持","expected":[],"unknown_reason":"no_match"},
+    {"id":"q-partition","query":"提醒","partition":"general","expected":["k-reminder"],"max_rank":5,"forbidden":["k-personal"]}
+  ],
+  "duplicates": [
+    {"id":"d-paraphrase","text":"断网时仍可阅读已经保存的知识；新处理等待通道恢复。","expected":["d-offline"],"max_rank":1},
+    {"id":"d-exact","text":"备份间隔为 45 分钟，不删除历史记录。","expected":["k-backup"],"max_rank":1},
+    {"id":"d-negation","text":"在 Windows 11 不允许上传资料。","expected":["d-no-upload"],"max_rank":1,"forbidden":["d-upload","d-android"]},
+    {"id":"d-scope","text":"在 Android 14 允许上传资料。","expected":["d-android"],"max_rank":1,"forbidden":["d-upload","d-no-upload"]},
+    {"id":"d-parameter","text":"显卡型号 RTX-4060，显存 8GB，响应上限 8192 字节。","expected":["k-device"],"max_rank":1,"forbidden":["k-device-noise"]},
+    {"id":"d-different-parameter","text":"显卡型号 RTX-4060，显存 16GB，响应上限 8192 字节。","expected":[],"unknown_reason":"no_match"}
+  ]
+}

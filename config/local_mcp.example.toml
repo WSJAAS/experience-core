@@ -1,0 +1,18 @@
+# 复制到人机核心 data/local-mcp/registry.toml，把 command、args 换成本机启动命令。
+# cwd 相对登记表目录。省略 allowed_tools 会开放该后端的全部原生工具，[] 则全部关闭。
+
+[servers.solidworks]
+description = "SolidWorks 本机 CAD，查询材料库、打开的文档与模型配置。"
+command = "solidworks-mcp"
+args = ["--transport", "stdio"]
+env = { PYTHONUTF8 = "1" }
+allowed_tools = ["list_materials", "list_open_documents", "list_configurations"]
+keywords = { list_materials = "材料 材料库", list_open_documents = "打开的文档", list_configurations = "模型配置" }
+
+[servers.fluxdown]
+description = "FluxDown 本机下载队列，可查询命名队列。"
+command = "python"
+cwd = "../.."
+args = ["-X", "utf8", "tools/ai_download.py", "mcp"]
+allowed_tools = ["queue_list"]
+keywords = { queue_list = "队列 下载队列" }

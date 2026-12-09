@@ -1,0 +1,6 @@
+interface:
+  display_name: "交互改进"
+  short_description: "改进输入、日程与后台协作，保留上下文，并用真实行为验证交互重构"
+  default_prompt: "使用 $interaction-refinement 检查当前应用的主要交互路径，并实施有证据的改进。"
+policy:
+  allow_implicit_invocation: true

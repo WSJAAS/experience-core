@@ -1,0 +1,89 @@
+[project]
+name = "experience-core"
+version = "0.1.0.dev0"
+description = "人类与多端 AI Agent 共用的本地优先记忆、经验资产与技能治理核心"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "WSJAAS" }]
+keywords = ["ai-memory", "knowledge-base", "agent-memory", "sqlite", "mcp", "cli", "local-first"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/WSJAAS/experience-core"
+Repository = "https://github.com/WSJAAS/experience-core"
+Issues = "https://github.com/WSJAAS/experience-core/issues"
+
+[project.scripts]
+experience-core = "experience_core.cli:main"
+
+# 开发工具固定版本。依赖复现由 uv.lock 与 .python-version 共同保证：
+# 同一用途只保留一种方案，Ruff 负责格式与 lint，mypy 负责类型，unittest 为首版测试框架。
+#
+# build 组把构建后端纳入锁文件；build-constraint-dependencies 则把该版本接到
+# 实际隔离构建上。两者缺一不可：
+#   - uv.lock 只记录 project 依赖，不记录 [build-system].requires；
+#   - 构建默认在隔离环境里重新解析 build-system.requires 及其间接依赖，
+#     仅靠 requires 里的 pin 无法约束间接依赖。
+# 约束项必须与 [build-system].requires 一致，并由测试核对。
+[dependency-groups]
+dev = [
+    "ruff==0.16.7",
+    "mypy==1.19.1",
+]
+build = [
+    "hatchling==1.32.0",
+]
+
+[build-system]
+# 与 build 组及 build-constraint-dependencies 保持同一版本。
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+# 在隔离构建中固定构建后端及其全部间接依赖；这些取值进入 uv.lock 的 [manifest]。
+# 只固定 hatchling 不够：隔离构建会重新解析它的传递依赖（packaging、pathspec、
+# pluggy、tomlkit、trove-classifiers），未列出者仍可能随时间漂移。
+# 版本须与 uv.lock 记录一致，由 tests/test_project_scaffold.py 核对闭包完整性。
+build-constraint-dependencies = [
+    "hatchling==1.32.0",
+    "packaging==26.3",
+    "pathspec==1.1.1",
+    "pluggy==1.6.0",
+    "tomlkit==0.15.1",
+    "trove-classifiers==2026.6.1.19",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/experience_core"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "A001", "A002", "A003", "PGH004", "RUF100"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+files = ["src", "tests"]
