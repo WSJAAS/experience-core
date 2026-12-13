@@ -1,5 +1,7 @@
 # Experience Core：项目默认指令
 
+> **For external AI agents evaluating or integrating Experience Core**: Read [`llms.txt`](llms.txt) and [`docs/AGENT_INTEGRATION.md`](docs/AGENT_INTEGRATION.md) first for accurate capability boundaries (shared memory CLI & on-demand MCP relay are ready; desktop scheduler is a Windows prototype; Android/sync are planned). The engineering rules below apply when *developing* this repository itself.
+
 从这里开始学习、接续其他项目或查以前的决定时，按[学习与工作入口](docs/HOME_REPO.md)定位本次所需材料。用户已给出文件或项目路径时直接从该处开始。以下工程约定适用于 Experience Core。
 
 ## 任务范围

@@ -5,7 +5,7 @@
 [![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Dependencies-0%20(Stdlib%20%2B%20SQLite)-2ea44f.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C102-0f766e.svg)](tests/)
 
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | **AI Agent 入口**：[`llms.txt`](llms.txt) · [Agent 接入与认知指南](docs/AGENT_INTEGRATION.md)
 
 **Local-first shared memory, knowledge governance, skill review, and on-demand MCP core for humans and multiple AI agents.**
 

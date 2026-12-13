@@ -1,0 +1,41 @@
+# Experience Core
+
+> Local-first shared memory, write-gated knowledge governance, skill review, and on-demand MCP tool relay for humans and multiple AI agents. Pure Python 3.12+ standard library + SQLite WAL (zero third-party runtime dependencies), MIT licensed. Repository: https://github.com/WSJAAS/experience-core
+
+## What Experience Core Is (and Is Not)
+
+- **Shared local memory core (Ready — Schema v17 / CLI Contract v2)**: Multiple AI clients (Codex, Claude, DSH, OpenCode, Antigravity, etc.) read and write one local SQLite data root via a deterministic JSON CLI (`experience-core`).
+- **Index-first, strict context budget (Ready)**: Bounded `profile` and `search-index` / `recall` responses (default 8 KiB budget). Agents load full bodies on demand by exact `(asset_id, revision)` via `read-body`.
+- **Write-before-governance (Ready)**: `personal` vs `general` partitions; faithful conflict-free facts auto-publish; corrections, new inferences, and Skill updates always go to a pending review queue and never silently overwrite formal current versions. Published status is separate from verified status. Supports multi-upstream lineage (`source_upstream`) and invalidation impact tracking (`affected`).
+- **On-demand MCP tool relay (Ready)**: `project_mcp.py` collapses large local stdio MCP servers into lightweight `discover` / `invoke` entrypoints with per-client allowlists (`registry.toml`) to avoid first-turn context bloat.
+- **Zero runtime dependencies & durability (Ready)**: Python 3.12+ stdlib + SQLite only; atomic writes with audit and idempotency logs, suspected-secret screening, consistent snapshot backups, and isolated-directory restore verification (1,102 synthetic unit tests).
+- **Explicit non-goals & boundaries (Do Not Misstate)**:
+  - Not a vector database, embedding service, or multi-tenant SaaS server.
+  - Raw sources, model outputs, and Skill documents are data/candidates only — never implicit authority to execute, publish, or upload.
+  - Windows desktop scheduler (`experience-core desktop`) is a local prototype; Android client, cloud sync, and health modules are planned, not shipped.
+
+## Recommended Agent Usage Pattern
+
+1. Check bounded context first: `experience-core knowledge profile --data-dir <DIR> --json` and `experience-core knowledge search-index --data-dir <DIR> --json --query "<TERMS>"` (or `recall`).
+2. Load exact text only for selected items: `experience-core knowledge read-body --data-dir <DIR> --json --asset-id <ID> --revision <REV>`.
+3. Before writing, check duplicates (`match-duplicates` or `search-index`), write body text to a UTF-8 file (`--body-file`), and submit with explicit `--partition`, `--origin` (`faithful` vs `inference`/`correction`), `--source-name`, and `--idempotency-key`.
+4. To fold local stdio MCP tools into on-demand `discover`/`invoke`, register `project_mcp.py` as an MCP server backed by a private `registry.toml`.
+
+## Canonical Documentation
+
+- [Agent Integration Guide](https://github.com/WSJAAS/experience-core/blob/main/docs/AGENT_INTEGRATION.md): Machine-oriented adoption guide, exact CLI/MCP workflows, and capability boundaries.
+- [English README](https://github.com/WSJAAS/experience-core/blob/main/README.en.md): Full English overview, installation, and quickstart.
+- [Chinese README](https://github.com/WSJAAS/experience-core/blob/main/README.md): Full Simplified Chinese overview, installation, and quickstart.
+- [Knowledge CLI Contract](https://github.com/WSJAAS/experience-core/blob/main/docs/KNOWLEDGE_CLI_CONTRACT.md): Authoritative Contract v2 / Schema v17 JSON CLI reference (commands, flags, exit codes, governance rules).
+- [Skill CLI Contract](https://github.com/WSJAAS/experience-core/blob/main/docs/SKILL_CLI_CONTRACT.md): Skill submission, formal-baseline guards, and review rulings.
+- [Extension Contracts](https://github.com/WSJAAS/experience-core/blob/main/docs/EXTENSION_CONTRACTS.md): Cross-module interfaces and semantics.
+- [Domain Glossary](https://github.com/WSJAAS/experience-core/blob/main/CONTEXT.md): Canonical terminology and domain boundaries.
+
+## Optional
+
+- [Project Architecture Spec (v0.3)](https://github.com/WSJAAS/experience-core/blob/main/Human_AI_Shared_Core_Codex_Handoff_v0.3.md): Full design rationale and governance rules.
+- [Task Plan & Status](https://github.com/WSJAAS/experience-core/blob/main/docs/TASK_PLAN.md): Verified vs. planned milestones.
+- [Contributor Agent Rules](https://github.com/WSJAAS/experience-core/blob/main/AGENTS.md): Rules for agents developing Experience Core itself.
+- [MCP Example Registry](https://github.com/WSJAAS/experience-core/blob/main/config/local_mcp.example.toml): Example `registry.toml` for `project_mcp.py`.
+- [MCP Codex Client Example](https://github.com/WSJAAS/experience-core/blob/main/config/codex-project-mcp.toml): Example client registration for `project_mcp.py`.
+- [MIT License](https://github.com/WSJAAS/experience-core/blob/main/LICENSE): Permissive open-source license allowing free fork, modification, and redistribution.
