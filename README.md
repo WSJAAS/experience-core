@@ -3,12 +3,21 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](pyproject.toml)
 [![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Dependencies-0%20(Stdlib%20%2B%20SQLite)-2ea44f.svg)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C102-0f766e.svg)](tests/)
+
+**简体中文** | [English](README.en.md)
 
 **Local-first shared memory, knowledge governance, skill review, and on-demand MCP core for humans and multiple AI agents.**
 
-**Experience Core** 是一套本地优先、纯 Python 标准库 + SQLite 构建的**人类与多端 AI Agent 共享记忆核心**。它把跨工具分散的个人偏好、项目决策、经验知识、技能方法与来源证据收敛到同一份可审计、可回滚、有预算控制的本地知识底座中，让不同的 AI 助手（Codex、DSH、OpenCode、Antigravity 等）按同一份 CLI 契约安全读写，同时内置按需 MCP 工具中继与 Windows 桌面日程/备忘助手原型。
+**Experience Core** 是一套本地优先、纯 Python 标准库 + SQLite 构建的**人类与多端 AI Agent 共享记忆核心**。它把跨工具分散的个人偏好、项目决策、经验知识、技能方法与来源证据收敛到同一份可审计、可回滚、有预算控制的本地知识底座中，让不同的 AI 助手（Codex、Claude、DSH、OpenCode、Antigravity 等）按同一份 CLI 契约安全读写，同时内置按需 MCP 工具中继与 Windows 桌面日程/备忘助手原型。
 
 > **开源许可与自由协作**：本项目遵循 [**MIT 协议**](LICENSE) 开源，**允许自由 Fork、二次开发、提交更新（PR / Issue）以及自由分享与推广**（支持任意个人、社区或商业场景转发、推荐、集成和衍生发布，仅需保留版权与许可声明）。详情见 [参与贡献与自由衍生](CONTRIBUTING.md)。
+
+---
+
+## 架构总览
+
+![Experience Core 架构总览](docs/assets/architecture-zh.png)
 
 ---
 
