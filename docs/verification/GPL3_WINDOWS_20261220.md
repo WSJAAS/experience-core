@@ -6,7 +6,7 @@
 
 公开版基线为 `8661889`，代码候选为 `1d97c55`。英文和中文说明、贡献指南、Agent 入口和打包元数据已改为新许可。含旧许可的三张图保留在 v0.1.0 历史目录。当前架构图由 README 中的 Mermaid 源码维护。
 
-使用 PowerShell 7.7.0、uv 0.12.13、CPython 3.12.14 x64、MinGW-w64 GCC 16.1.0 和 NSIS 3.11。开发环境从锁文件安装在独立的用户临时目录。没有修改 Windows 完整性标签。交付文件名为 `ExperienceCore-0.1.0.dev0-windows-x64-setup.exe`，未签名。
+使用 PowerShell 7.7.0、uv 0.12.13、CPython 3.12.14 x64、MinGW-w64 GCC 16.1.0 和 NSIS 3.11。开发环境从锁文件安装在独立的用户临时目录。没有修改 Windows 完整性标签。以下是签名前的构建测试。[签名发行文件](#签名发行文件)的校验值另列。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -20,10 +20,23 @@
 
 全套检查启动后，安装器补充了文件锁错误处理并收窄源码清单。最终代码另跑静态检查、24 项工程测试、打包与安装验证。未执行个人记忆全量冒烟、实际模型调用、远端发布或正式运行链切换。本轮仅覆盖 Windows 安装交付，不代表完整 A1 或 S1 验收。
 
-## 文件校验
+## 签名前的文件校验
 
 ```text
 3f532306af53cd2cf08544608e8b1f4d2b6f063c9b288374a886ad9e8bbe9121  ExperienceCore-0.1.0.dev0-windows-x64-setup.exe
 aad9e7e518659a295ca83208c8845fb081c7488acc6d72c3f3429f8255a8a63a  experience_core-0.1.0.dev0-py3-none-any.whl
 da5c0b68545aa02ba4073eff623b8e318071cb44f56eefcca73c6c07e8aa05ec  experience_core-0.1.0.dev0.tar.gz
+```
+
+## 签名发行文件
+
+2026-12-20 对上述安装器添加 SHA-256 Authenticode 签名和 DigiCert RFC 3161 时间戳。签名使用项目自签名证书。Windows 默认不信任此证书，可能显示未知发布者。无需将证书导入系统信任库。时间戳服务不认证发布者身份。
+
+签名后用 LIEF 核验签名、签名证书和 PE 内容摘要，确认与原始构建对应。再次从签名包安装，验证桌面、离线输入、CLI、备份恢复和 MCP，并完成卸载。wheel 和源码包未改动。
+
+[下载 GPL 开发版](https://github.com/WSJAAS/experience-core/releases/tag/v0.1.0-dev.0-gpl3)。可用 PowerShell `Get-FileHash -Algorithm SHA256` 核对下列两个文件。其余文件见同一发行页的 `SHA256SUMS.txt`，清单的分离式 CMS 签名为 `SHA256SUMS.txt.p7s`。
+
+```text
+c95a232e0626caf3a8adbe6dd3c24f7bd377c2a173665bfbe13459c0bc8ef7ec  ExperienceCore-0.1.0.dev0-windows-x64-setup.exe
+5b098c7d8d55e2649c37475be3177919ab687547f965fffd4ae3891c962a5de9  ExperienceCore-WSJAAS.cer
 ```
