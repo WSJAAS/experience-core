@@ -54,7 +54,7 @@ class SharedCliDeployTest(unittest.TestCase):
 
         # 发布包可以只有一个脱敏提交。合成旧版使用真实 v1—v16 迁移与单上游读取，
         # 其余全部来自同一份当前源码，备份、恢复、锁竞争及读回都走真实 CLI。
-        for name in ("pyproject.toml", "README.md", ".python-version", "uv.lock"):
+        for name in ("pyproject.toml", "README.md", "LICENSE", ".python-version", "uv.lock"):
             shutil.copyfile(ROOT / name, self.repo / name)
         self.runtime = self.shared / "runtime/cli"
         self.current = self.runtime / "current.json"

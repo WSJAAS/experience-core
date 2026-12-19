@@ -1,6 +1,6 @@
-# 参与贡献与自由衍生（Contributing）
+# 贡献指南（Contributing）
 
-**Experience Core** 基于 [MIT 协议](LICENSE) 开源。你可以自由 Fork 本仓库、完成功能更新、提交 Issue / Pull Request、集成到自己的工作流中，或在遵守 MIT 版权与许可声明的前提下自由传播、推荐、分享与二次分发。
+**Experience Core** 的自有代码采用 [GPL-3.0-only](LICENSE)（仅 GNU GPL 第 3 版）。欢迎 Fork 本仓库、提交 Issue 或通过 Pull Request 分享改进。
 
 ## 欢迎的贡献方向
 
@@ -37,7 +37,8 @@ uv run python -m unittest discover -s tests
 2. **保持测试覆盖**：行为修改或缺陷修复请附带合成数据驱动的单元测试/回归测试，默认测试不得依赖外部网络或真实私人数据。
 3. **清晰说明验证范围**：在 PR 描述中写明改动目的、实际运行过的检查命令及未覆盖范围。
 
-## Fork、更新与自由推广
+## 许可与分发
 
-- **Fork 与持续更新**：可以直接 Fork 并按需长期维护独立分支，也欢迎将通用改进通过 Pull Request 合回上游。
-- **自由分享与推广**：欢迎撰写教程、评测、视频、整合包、模板或推荐给其他开发者与社区使用，无需另行申请授权，只需在衍生分发中保留 `LICENSE` 中的版权与 MIT 许可声明即可。
+Copyright (c) 2026 WSJAAS
+
+分发本项目或修改版时，请遵守 [GPL-3.0-only](LICENSE) 的条款。第三方组件和材料保留各自的许可。

@@ -1,9 +1,9 @@
 # Experience Core
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](pyproject.toml)
 [![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Dependencies-0%20(Stdlib%20%2B%20SQLite)-2ea44f.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C102-0f766e.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C103-0f766e.svg)](tests/)
 
 [简体中文](README.md) | **English** | **For AI Agents**: [`llms.txt`](llms.txt) · [Agent Integration Guide](docs/AGENT_INTEGRATION.md)
 
@@ -11,13 +11,24 @@
 
 **Experience Core** is a local-first memory and knowledge core built purely with the **Python 3.12+ standard library and SQLite (zero third-party runtime dependencies)**. Instead of letting preferences, project decisions, lessons learned, skills, and source provenance scatter across isolated AI tools, Experience Core consolidates them into a single auditable, rollback-safe, budget-bounded SQLite data root shared across multiple agents (Codex, Claude, DSH, OpenCode, Antigravity, etc.) via a structured JSON CLI contract—alongside an on-demand local MCP tool relay and an optional Windows desktop scheduler prototype.
 
-> **Open Source & Free Derivation**: Released under the [**MIT License**](LICENSE). You are welcome to fork, modify, open PRs/Issues, integrate into personal or commercial workflows, and share freely with attribution. See [CONTRIBUTING.md](CONTRIBUTING.md).
+> Experience Core's own code is licensed under [GPL-3.0-only](LICENSE). Issues and pull requests are welcome. See the [contribution guide](CONTRIBUTING.md).
 
 ---
 
 ## Architecture Overview
 
-![Experience Core Architecture Overview](docs/assets/architecture-en.png)
+```mermaid
+flowchart TB
+    agent["AI clients"] --> cli["Shared CLI · JSON contract v2"]
+    human["User"] --> cli
+    human --> desktop["Windows scheduler and notes"]
+    cli --> knowledge["Knowledge and skills · index, revisions, review"]
+    desktop --> schedule["Local scheduling and reminders"]
+    knowledge --> storage["Storage and audit · SQLite + source files"]
+    schedule --> storage
+    agent --> relay["MCP relay · per-client permissions"]
+    relay --> tools["Registered local services"]
+```
 
 ---
 
@@ -48,7 +59,9 @@
 
 ## Quick Start
 
-### 1. Install (Zero Runtime Dependencies)
+Windows users can use the [Windows x64 offline installer](docs/WINDOWS_INSTALLER.md).
+
+### 1. Install from Source
 
 Requires **Python 3.12+** (zero third-party runtime packages; [uv](https://docs.astral.sh/uv/) is recommended for reproducing pinned dev tools).
 
@@ -120,7 +133,7 @@ Works offline without an API key via manual entry and local reminders. For natur
 All default tests run on synthetic fixtures and temporary directories—zero personal data, zero paid API calls:
 
 ```bash
-# Run the full Python unit test suite (1,102 tests)
+# Run the full Python unit test suite (1,103 tests)
 python -m unittest discover -s tests
 ```
 
@@ -144,11 +157,11 @@ experience-core/
 ├── tools/               # On-demand MCP relay, registry/transport helpers & acceptance tools
 ├── scripts/             # Setup, quality gate, out-of-tree CLI deployment & read-only doctor
 ├── config/              # Sanitized MCP configuration examples
-├── tests/               # 1,102 synthetic unit tests, CLI subprocess & regression suites
+├── tests/               # 1,103 synthetic unit tests, CLI subprocess & regression suites
 ├── docs/                # Contracts, architecture docs, standards, task plan & assets
 ├── project_mcp.py       # Unified client/project MCP discover & invoke gateway
-├── LICENSE              # MIT License
-└── CONTRIBUTING.md      # Contribution & free-derivation guide
+├── LICENSE              # Full text of GNU GPL version 3
+└── CONTRIBUTING.md      # Contribution guide
 ```
 
 ---
@@ -179,4 +192,6 @@ experience-core/
 
 ## License
 
-Licensed under the [**MIT License**](LICENSE). Free to fork, adapt, share, and redistribute with copyright and license notice preserved.
+Copyright (c) 2026 WSJAAS
+
+Experience Core's own code is licensed under the [GNU General Public License, version 3 only (GPL-3.0-only)](LICENSE). Third-party components and materials retain their original licenses.

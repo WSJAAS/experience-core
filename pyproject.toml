@@ -3,14 +3,13 @@ name = "experience-core"
 version = "0.1.0.dev0"
 description = "人类与多端 AI Agent 共用的本地优先记忆、经验资产与技能治理核心"
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 authors = [{ name = "WSJAAS" }]
 keywords = ["ai-memory", "knowledge-base", "agent-memory", "sqlite", "mcp", "cli", "local-first"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -63,6 +62,33 @@ build-constraint-dependencies = [
     "pluggy==1.6.0",
     "tomlkit==0.15.1",
     "trove-classifiers==2026.6.1.19",
+]
+
+# 源码包与 Windows 安装包共用这份发行清单，排除运行库、私人配置和核验档案。
+[tool.hatch.build.targets.sdist]
+include = [
+    "/.python-version",
+    "/uv.lock",
+    "/src/experience_core/**/*.py",
+    "/project_mcp.py",
+    "/tools/agent_mcp_relay.py",
+    "/tools/ai_download.py",
+    "/tools/core_mcp_profile.py",
+    "/tools/core_mcp_registry.py",
+    "/tools/core_mcp_resources.py",
+    "/tools/core_mcp_transport.py",
+    "/tools/fluxdown_tools.json",
+    "/tools/dsh_mcp_search.mjs",
+    "/config/local_mcp.example.toml",
+    "/docs/KNOWLEDGE_CLI_CONTRACT.md",
+    "/docs/SKILL_CLI_CONTRACT.md",
+    "/docs/WINDOWS_INSTALLER.md",
+    "/tools/build_windows.py",
+    "/installer/windows/launcher.c",
+    "/installer/windows/setup.nsi",
+    "/installer/windows/THIRD_PARTY.txt",
+    "/tests/windows_desktop_smoke.py",
+    "/tests/windows_installer_smoke.py",
 ]
 
 [tool.hatch.build.targets.wheel]

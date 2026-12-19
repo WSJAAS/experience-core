@@ -48,6 +48,7 @@ $sourcePaths = @('src', 'tests')
 # MCP 入口和 tools/ 中受维护的脚本也执行类型检查。
 $typedToolPaths = @(
     'project_mcp.py',
+    'tools/build_windows.py',
     'tools/agent_mcp_relay.py',
     'tools/core_mcp_profile.py',
     'tools/core_mcp_registry.py',

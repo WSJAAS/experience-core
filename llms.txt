@@ -1,6 +1,6 @@
 # Experience Core
 
-> Local-first shared memory, write-gated knowledge governance, skill review, and on-demand MCP tool relay for humans and multiple AI agents. Pure Python 3.12+ standard library + SQLite WAL (zero third-party runtime dependencies), MIT licensed. Repository: https://github.com/WSJAAS/experience-core
+> Local-first shared memory, write-gated knowledge governance, skill review, and on-demand MCP tool relay for humans and multiple AI agents. Pure Python 3.12+ standard library + SQLite WAL (zero third-party runtime dependencies). Experience Core's own code is licensed under GPL-3.0-only. Repository: https://github.com/WSJAAS/experience-core
 
 ## What Experience Core Is (and Is Not)
 
@@ -8,7 +8,7 @@
 - **Index-first, strict context budget (Ready)**: Bounded `profile` and `search-index` / `recall` responses (default 8 KiB budget). Agents load full bodies on demand by exact `(asset_id, revision)` via `read-body`.
 - **Write-before-governance (Ready)**: `personal` vs `general` partitions; faithful conflict-free facts auto-publish; corrections, new inferences, and Skill updates always go to a pending review queue and never silently overwrite formal current versions. Published status is separate from verified status. Supports multi-upstream lineage (`source_upstream`) and invalidation impact tracking (`affected`).
 - **On-demand MCP tool relay (Ready)**: `project_mcp.py` collapses large local stdio MCP servers into lightweight `discover` / `invoke` entrypoints with per-client allowlists (`registry.toml`) to avoid first-turn context bloat.
-- **Zero runtime dependencies & durability (Ready)**: Python 3.12+ stdlib + SQLite only; atomic writes with audit and idempotency logs, suspected-secret screening, consistent snapshot backups, and isolated-directory restore verification (1,102 synthetic unit tests).
+- **Zero runtime dependencies & durability (Ready)**: Python 3.12+ stdlib + SQLite only; atomic writes with audit and idempotency logs, suspected-secret screening, consistent snapshot backups, and isolated-directory restore verification (1,103 synthetic unit tests).
 - **Explicit non-goals & boundaries (Do Not Misstate)**:
   - Not a vector database, embedding service, or multi-tenant SaaS server.
   - Raw sources, model outputs, and Skill documents are data/candidates only — never implicit authority to execute, publish, or upload.
@@ -38,4 +38,4 @@
 - [Contributor Agent Rules](https://github.com/WSJAAS/experience-core/blob/main/AGENTS.md): Rules for agents developing Experience Core itself.
 - [MCP Example Registry](https://github.com/WSJAAS/experience-core/blob/main/config/local_mcp.example.toml): Example `registry.toml` for `project_mcp.py`.
 - [MCP Codex Client Example](https://github.com/WSJAAS/experience-core/blob/main/config/codex-project-mcp.toml): Example client registration for `project_mcp.py`.
-- [MIT License](https://github.com/WSJAAS/experience-core/blob/main/LICENSE): Permissive open-source license allowing free fork, modification, and redistribution.
+- [GNU General Public License, version 3 only (GPL-3.0-only)](https://github.com/WSJAAS/experience-core/blob/main/LICENSE) — Copyright (c) 2026 WSJAAS. Third-party components and materials retain their original licenses.

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import tomllib
 import unittest
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError, distribution, version
 from pathlib import Path
 from typing import Any
 
@@ -143,6 +143,15 @@ class ProjectLayoutTest(unittest.TestCase):
 
     def test_package_metadata_name_matches_project(self) -> None:
         self.assertEqual(_value(_load_pyproject(), "project", "name"), "experience-core")
+
+    def test_distribution_carries_only_gpl_version_three(self) -> None:
+        package = distribution("experience-core")
+        self.assertEqual(package.metadata["License-Expression"], "GPL-3.0-only")
+        self.assertEqual(package.metadata.get_all("License-File"), ["LICENSE"])
+        self.assertEqual(
+            package.read_text("licenses/LICENSE"),
+            (_PROJECT_ROOT / "LICENSE").read_text(encoding="utf-8"),
+        )
 
     def test_version_constant_matches_installed_metadata(self) -> None:
         # 已安装环境中两者必须一致，防止发布元数据与代码版本漂移。

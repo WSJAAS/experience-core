@@ -1,9 +1,9 @@
 # Experience Core（人机核心）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](pyproject.toml)
 [![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Dependencies-0%20(Stdlib%20%2B%20SQLite)-2ea44f.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C102-0f766e.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Synthetic%20Unit%20Tests-1%2C103-0f766e.svg)](tests/)
 
 **简体中文** | [English](README.en.md) | **AI Agent 入口**：[`llms.txt`](llms.txt) · [Agent 接入与认知指南](docs/AGENT_INTEGRATION.md)
 
@@ -11,13 +11,24 @@
 
 **Experience Core** 是一套本地优先、纯 Python 标准库 + SQLite 构建的**人类与多端 AI Agent 共享记忆核心**。它把跨工具分散的个人偏好、项目决策、经验知识、技能方法与来源证据收敛到同一份可审计、可回滚、有预算控制的本地知识底座中，让不同的 AI 助手（Codex、Claude、DSH、OpenCode、Antigravity 等）按同一份 CLI 契约安全读写，同时内置按需 MCP 工具中继与 Windows 桌面日程/备忘助手原型。
 
-> **开源许可与自由协作**：本项目遵循 [**MIT 协议**](LICENSE) 开源，**允许自由 Fork、二次开发、提交更新（PR / Issue）以及自由分享与推广**（支持任意个人、社区或商业场景转发、推荐、集成和衍生发布，仅需保留版权与许可声明）。详情见 [参与贡献与自由衍生](CONTRIBUTING.md)。
+> Experience Core 的自有代码采用 [GPL-3.0-only](LICENSE)。欢迎提交 Issue 和 Pull Request，详见[贡献指南](CONTRIBUTING.md)。
 
 ---
 
 ## 架构总览
 
-![Experience Core 架构总览](docs/assets/architecture-zh.png)
+```mermaid
+flowchart TB
+    agent["AI 客户端"] --> cli["共享命令行 · JSON 契约 v2"]
+    human["用户"] --> cli
+    human --> desktop["Windows 日程与备忘"]
+    cli --> knowledge["知识与技能 · 索引、修订、审核"]
+    desktop --> schedule["本地排期与提醒"]
+    knowledge --> storage["存储与审计 · SQLite + 原文文件"]
+    schedule --> storage
+    agent --> relay["MCP 中继 · 按客户端限制工具"]
+    relay --> tools["已登记的本机服务"]
+```
 
 ---
 
@@ -48,7 +59,9 @@
 
 ## 快速开始
 
-### 1. 环境准备
+Windows 用户可直接使用 [Windows x64 离线安装包](docs/WINDOWS_INSTALLER.md)。
+
+### 1. 从源码安装
 
 需要 **Python 3.12+**（核心运行时无需额外第三方包；推荐配合 [uv](https://docs.astral.sh/uv/) 复现锁定开发环境）。
 
@@ -148,7 +161,7 @@ experience-core/
 ├── tests/               # 1,100+ 合成数据单元测试、CLI 子进程测试与回归套件
 ├── docs/                # 契约手册、架构方案、规范、任务计划与历史核验记录
 ├── project_mcp.py       # 统一项目级/客户端级 MCP 按需发现与调用入口
-├── LICENSE              # MIT License
+├── LICENSE              # GNU GPL 第 3 版全文
 └── CONTRIBUTING.md      # 贡献指南与衍生说明
 ```
 
@@ -178,7 +191,6 @@ experience-core/
 
 ## 许可证（License）
 
-本项目采用 [**MIT License**](LICENSE) 开源发布：
+Copyright (c) 2026 WSJAAS
 
-- **允许自由 Fork 与更新**：欢迎 Fork 并在其基础上完成持续更新、定制改造或向本仓库提交 Pull Request。
-- **允许自由分享与推广**：欢迎在博客、社区、视频、工具清单、团队内部或商业项目中自由转发、推荐、二次分发与推广，只需保留原始版权声明与 [LICENSE](LICENSE) 文本。
+本项目自有代码采用 [GNU 通用公共许可证，仅第 3 版（GPL-3.0-only）](LICENSE)。第三方组件和材料保留各自的许可。
